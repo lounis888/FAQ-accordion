@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+       <meta charset="utf-8">
+       <meta name="wiewport" content="width=device-width, content-scale=1">
+       <link href="style.css" rel="stylesheet">
+       <title>FAQ accordion</title>
+       <style>
+         * {
+          box-sizing: border-box;
+          font-size: 16px;
+          font-family:  Arial, Helvetica, sans-serif;
+         } 
+         body {
+            background-color: hsl(275, 100%, 97%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+         }
+         /*background image*/
+         /*.background-image {
+            width: 100%;
+         }*/
+         .background-image {
+            position: relative;
+            width: auto;
+            background-size: cover;
+           /* position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;*/
+         }
+         /*FAQ container*/
+         .faq-container {
+            background-color: hsl(0, 100%, 100%);
+            width: 90%;
+            max-width: 550px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            top: -150px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+         }
+         /*.faq {
+            padding: 10px;
+            margin: 0px 5px;           
+         }*/
+         .faq-title {
+            font-size: 3rem;
+            margin: 10px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: hsl(292, 42%, 14%);
+
+         }
+         .faq-title::before {
+           content: url(file:///C:/Users/anyone/Downloads/faq-accordion-main/faq-accordion-main/assets/images/icon-star.svg);
+           display: inline-block;
+           position: relative;
+           top: +4.5px;
+         }
+         /* Accordion items */
+         .accordion-item {
+          margin: 20px 0;       
+         }
+         .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 0;
+        }
+         .accordion-header span {
+          font-weight: 600;
+          font-size: 1.1rem;
+          color: hsl(292, 42%, 14%);
+          transition: color 0.3s;
+          flex: 1;
+          padding-right: 20px;
+         } 
+         .accordion-header:hover span {
+            color: #AD28EB;
+        }
+         .accordion-icon {
+          width: 25px;
+          height: 25px;
+          background-size: contain;
+          background-repeat: no-repeat;
+          transition: transform 0.3s;
+        }
+        .plus {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIHN0cm9rZT0iIzZENEM3NiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTE1IDl2MTJNNiAxNWgxOCIgc3Ryb2tlPSIjNkQ0Qzc2IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=');
+        }
+        .minus {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTQiIHN0cm9rZT0iIzZENEM3NiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTYgMTVoMTgiIHN0cm9rZT0iIzZENEM3NiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+');
+        }
+         .accordion-content {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease-out;
+          color: hsl(340, 1%, 41%);
+          line-height: 1.5;
+         }
+         .accordion-content.active {
+            max-height: 200px;
+        }
+         .line {
+           height: 1px;
+           background-color: hsl(275, 100%, 97%);
+           margin: 10px 0;
+         }
+         @media (max-width: 1440px) {
+            .faq-container {
+                width: 95%;
+                padding: 20px;
+                margin-top: 120px;
+            }
+            
+            .faq-title {
+                font-size: 2rem;
+            }
+            
+            .accordion-header span {
+                font-size: 1rem;
+            }
+        }
+       </style>
+    </head>
+    <body>
+        <!--background container-->
+        <div class="background-image">
+            <img class="background-img" src="c:\Users\anyone\OneDrive\Bureau\background-pattern-desktop.svg" alt="background image">
+        </div>
+
+        <!--faq conatainer-->
+      <div class="faq-container">
+        <div class="faq">
+            <h1 class="faq-title">FAQs</h1>
+        </div>
+        <!--accordion items-->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              <span>What is Frontend Mentor, and how will it help me?</span>
+              <div class="accordion-icon plus"></div>
+            </div>
+            <div class="accordion-content">               
+              <p> Frontend Mentor offers realistic coding challenges to help developers improve their frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for all levels and ideal for portfolio building.</p>
+            </div>
+          <div class="line"></div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span> Is Frontend Mentor free?</span>
+            <div class="accordion-icon plus"></div>
+          </div>  
+            <div class="accordion-content"><p>Yes, Frontend Mentor offers both free and premium coding challenges, with the free option providing access to a range of projects suitable for all skill levels.</p>
+          </div>
+          <div class="line"></div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>Can I use Frontend Mentor projects in my portfolio?</span>
+            <div class="accordion-icon plus"></div>
+          </div>
+            <div class="accordion-content"><p>Yes, you can use projects completed on Frontend Mentor in your portfolio. It's an excellent way to showcase your skills to potential employers!</p>
+            </div>
+          <div class="line"></div>
+        </div>
+        
+
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>How can I get help if I'm stuck on a Frontend Mentor challenge?</span>
+            <div class="accordion-icon plus"></div>
+          </div>
+          <div class="accordion-content">
+              <p>The best place to get help is inside Frontend Mentor's Discord community. There's a help channel where you can ask questions and seek support from other community members.</p>
+          </div>
+        </div>
+      </div> 
+
+      <script>
+        function toggleAccordion(element) {
+            // Get the content and icon elements
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.accordion-icon');
+            
+            // Toggle active class on content
+            content.classList.toggle('active');
+            
+            // Toggle between plus and minus icons
+            if (content.classList.contains('active')) {
+                icon.classList.remove('plus');
+                icon.classList.add('minus');
+            } else {
+                icon.classList.remove('minus');
+                icon.classList.add('plus');
+            }
+        }
+    </script>
+    </body>
+</html>
