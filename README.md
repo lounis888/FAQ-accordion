@@ -28,15 +28,15 @@ Users should be able to:
 
 ### Screenshot
 
-![][def2]
+![]url(![alt text](2025-09-11_19-36-56.png))
 
-![][def]: ![desktop][def]
+![]url(![alt text](2025-09-11_19-37-48.png))
 
 
 ### Links
 
-- Solution URL: [](https://github.com/lounis888/FAQ-accordion)
-- Live Site URL: [](https://lounis888.github.io/FAQ-accordion/)
+- Solution URL:(https://github.com/lounis888/FAQ-accordion)
+- Live Site URL:(https://lounis888.github.io/FAQ-accordion/)
 
 ## My process
 
